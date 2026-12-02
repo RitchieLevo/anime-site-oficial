@@ -1,0 +1,309 @@
+/* =========================================================
+   Demon Slayer - hoja de estilos estilo anime
+   Inspiración: haori ichimatsu de Tanjiro, noche de la era
+   Taisho, hoja Nichirin y llamas del Hinokami.
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap");
+
+/* ---------- Variables ---------- */
+:root {
+    --noche: #0d1520;        /* cielo nocturno índigo */
+    --noche-2: #16202e;      /* superficies elevadas */
+    --haori: #2a8a62;        /* verde del haori */
+    --haori-oscuro: #12372b;
+    --brasa: #e8532b;        /* llama Hinokami */
+    --agua: #4a9bc7;        /* respiración del agua */
+    --papel: #f1e8d4;        /* papel washi */
+    --papel-tenue: #b9b3a4;
+
+    --fuente-titulo: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --fuente-texto: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Segoe UI", sans-serif;
+
+    --alto-header: 4.5rem;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--alto-header);
+}
+
+body {
+    margin: 0;
+    font-family: var(--fuente-texto);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--papel);
+    background: var(--noche);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--fuente-titulo);
+    font-weight: 800;
+    line-height: 1.15;
+    margin: 0;
+}
+
+p {
+    max-width: 62ch;
+    margin: 0;
+}
+
+:focus-visible {
+    outline: 3px solid var(--agua);
+    outline-offset: 4px;
+}
+
+/* ---------- Menú principal ---------- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: var(--alto-header);
+    padding: 0 clamp(1rem, 5vw, 4rem);
+    background: rgba(13, 21, 32, 0.88);
+    backdrop-filter: blur(8px);
+    border-bottom: 3px solid var(--brasa);
+}
+
+header h1 {
+    font-size: 1.6rem;
+    letter-spacing: 0.04em;
+    color: var(--papel);
+}
+
+nav {
+    display: flex;
+    gap: clamp(1rem, 3vw, 2.25rem);
+}
+
+nav a {
+    position: relative;
+    padding: 0.25rem 0;
+    color: var(--papel);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+/* trazo de espada que se dibuja al pasar el cursor */
+nav a::after {
+    content: "";
+    position: absolute;
+    left: -4%;
+    bottom: -2px;
+    width: 108%;
+    height: 3px;
+    background: var(--brasa);
+    transform: scaleX(0) skewX(-25deg);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    color: #fff;
+}
+
+nav a:hover::after,
+nav a:focus-visible::after {
+    transform: scaleX(1) skewX(-25deg);
+}
+
+/* ---------- Sección de inicio (hero) ---------- */
+#inicio {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1.5rem;
+    min-height: calc(100vh - var(--alto-header));
+    padding: 5rem clamp(1.25rem, 8vw, 7rem) 9rem;
+    overflow: hidden;
+    isolation: isolate;
+    /* patrón ichimatsu (cuadros) del haori de Tanjiro */
+    background:
+        linear-gradient(100deg, var(--noche) 18%, rgba(13, 21, 32, 0.55) 60%, rgba(13, 21, 32, 0.9) 100%),
+        conic-gradient(var(--haori-oscuro) 25%, var(--haori) 0 50%, var(--haori-oscuro) 0 75%, var(--haori) 0)
+            0 0 / 84px 84px;
+    /* corte diagonal tipo tajo de katana */
+    clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+}
+
+/* brasas / chispas de fuego */
+#inicio::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 82% 78%, rgba(232, 83, 43, 0.55), transparent 38%),
+        radial-gradient(circle at 92% 30%, rgba(232, 83, 43, 0.2), transparent 30%);
+    pointer-events: none;
+}
+
+#inicio h2 {
+    font-size: clamp(2.75rem, 9vw, 6.5rem);
+    letter-spacing: 0.02em;
+    text-shadow: 4px 4px 0 var(--brasa), 0 0 40px rgba(0, 0, 0, 0.6);
+}
+
+#inicio p {
+    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+    color: var(--papel);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+/* única animación de entrada de la página */
+#inicio > * {
+    animation: entrada 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+#inicio > p      { animation-delay: 0.15s; }
+#inicio > button { animation-delay: 0.3s; }
+
+@keyframes entrada {
+    from {
+        opacity: 0;
+        transform: translateX(-2.5rem) skewX(-6deg);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ---------- Botón ---------- */
+button {
+    position: relative;
+    padding: 0.9rem 2.5rem;
+    font-family: var(--fuente-titulo);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #fff;
+    background: var(--brasa);
+    border: 0;
+    cursor: pointer;
+    /* forma de hoja de espada */
+    clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+button:hover {
+    background: #ff6b3d;
+    transform: translateX(4px);
+}
+
+button:active {
+    transform: translateX(4px) scale(0.97);
+}
+
+/* ---------- Sección de personajes ---------- */
+#personajes {
+    padding: 4rem clamp(1.25rem, 8vw, 7rem) 6rem;
+    background: var(--noche);
+}
+
+#personajes h2 {
+    display: inline-block;
+    margin-bottom: 3rem;
+    padding-bottom: 0.6rem;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    border-bottom: 4px solid var(--brasa);
+}
+
+.character-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2.5rem;
+}
+
+/* ---------- Tarjeta de personaje ---------- */
+.character-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--noche-2);
+    border-left: 6px solid var(--haori);
+    /* esquina superior derecha cortada en diagonal */
+    clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%);
+    transition: border-color 0.25s ease;
+}
+
+.character-card:hover {
+    border-left-color: var(--brasa);
+}
+
+.character-card img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    background: var(--haori-oscuro);
+}
+
+.character-card h3 {
+    padding: 1.25rem 1.5rem 0.4rem;
+    font-size: 1.6rem;
+    color: var(--papel);
+}
+
+.character-card p {
+    padding: 0 1.5rem 1.75rem;
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: var(--papel-tenue);
+}
+
+/* ---------- Historia (por si agregas la sección) ---------- */
+#historia {
+    padding: 4rem clamp(1.25rem, 8vw, 7rem) 6rem;
+    background: var(--haori-oscuro);
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.4rem;
+        padding-block: 0.75rem;
+    }
+
+    #inicio {
+        padding-bottom: 7rem;
+        background-size: auto, 60px 60px;
+    }
+}
+
+/* ---------- Accesibilidad: menos movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
